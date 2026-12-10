@@ -3578,4 +3578,343 @@ end
 	return Main_Function
 end
 
+-- ================= FOX INTRO (mắt cáo + thở lửa) =================
+Library.ShowIntro = function(Setting)
+	Setting = Setting or {}
+	local Title = Setting.Title or "NOUSIGI HUB"
+	local SubTitle = Setting.SubTitle or "Blox Fruits"
+	local OnDone = Setting.Callback
+
+	local IntroGui = Instance.new("ScreenGui")
+	IntroGui.Name = "Nousigi Hub Intro"
+	IntroGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+	IntroGui.DisplayOrder = 999
+	IntroGui.Parent = game:GetService("CoreGui")
+
+	local Backdrop = Instance.new("Frame")
+	Backdrop.Parent = IntroGui
+	Backdrop.Size = UDim2.new(1, 0, 1, 0)
+	Backdrop.BackgroundColor3 = Color3.fromRGB(5, 5, 7)
+	Backdrop.BackgroundTransparency = 0
+
+	local Center = Instance.new("Frame")
+	Center.Parent = Backdrop
+	Center.AnchorPoint = Vector2.new(0.5, 0.5)
+	Center.Position = UDim2.new(0.5, 0, 0.5, 0)
+	Center.Size = UDim2.new(0, 300, 0, 200)
+	Center.BackgroundTransparency = 1
+
+	-- ===== ĐÔI MẮT CÁO =====
+	local EyeL = Instance.new("ImageLabel")
+	EyeL.Name = "EyeL"
+	EyeL.Parent = Center
+	EyeL.AnchorPoint = Vector2.new(0.5, 0.5)
+	EyeL.Position = UDim2.new(0.5, -45, 0, 60)
+	EyeL.Size = UDim2.new(0, 55, 0, 28)
+	EyeL.BackgroundTransparency = 1
+	EyeL.Image = "rbxassetid://6031097225"
+	EyeL.ImageColor3 = Color3.fromRGB(255, 140, 20)
+	EyeL.ImageTransparency = 1
+	EyeL.Rotation = -8
+
+	local EyeR = EyeL:Clone()
+	EyeR.Name = "EyeR"
+	EyeR.Parent = Center
+	EyeR.Position = UDim2.new(0.5, 45, 0, 60)
+	EyeR.Rotation = 8
+
+	local PupilL = Instance.new("Frame")
+	PupilL.Name = "PupilL"
+	PupilL.Parent = EyeL
+	PupilL.AnchorPoint = Vector2.new(0.5, 0.5)
+	PupilL.Position = UDim2.new(0.5, 0, 0.5, 0)
+	PupilL.Size = UDim2.new(0, 4, 0, 0)
+	PupilL.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+	PupilL.BorderSizePixel = 0
+
+	local PupilLCorner = Instance.new("UICorner")
+	PupilLCorner.CornerRadius = UDim.new(1, 0)
+	PupilLCorner.Parent = PupilL
+
+	local PupilR = PupilL:Clone()
+	PupilR.Name = "PupilR"
+	PupilR.Parent = EyeR
+
+	local GlowL = Instance.new("ImageLabel")
+	GlowL.Parent = EyeL
+	GlowL.AnchorPoint = Vector2.new(0.5, 0.5)
+	GlowL.Position = UDim2.new(0.5, 0, 0.5, 0)
+	GlowL.Size = UDim2.new(1, 50, 1, 50)
+	GlowL.BackgroundTransparency = 1
+	GlowL.ZIndex = 0
+	GlowL.Image = "rbxassetid://5028857084"
+	GlowL.ImageColor3 = Color3.fromRGB(255, 140, 20)
+	GlowL.ImageTransparency = 1
+	GlowL.ScaleType = Enum.ScaleType.Slice
+	GlowL.SliceCenter = Rect.new(24, 24, 276, 276)
+
+	local GlowR = GlowL:Clone()
+	GlowR.Parent = EyeR
+
+	-- ===== MIỆNG / NGUỒN LỬA =====
+	local MouthAnchor = Instance.new("Frame")
+	MouthAnchor.Name = "MouthAnchor"
+	MouthAnchor.Parent = Center
+	MouthAnchor.AnchorPoint = Vector2.new(0.5, 0.5)
+	MouthAnchor.Position = UDim2.new(0.5, 0, 0, 100)
+	MouthAnchor.Size = UDim2.new(0, 10, 0, 4)
+	MouthAnchor.BackgroundTransparency = 1
+
+	local function makeFlame(xOffset, zrot)
+		local Flame = Instance.new("ImageLabel")
+		Flame.Parent = MouthAnchor
+		Flame.AnchorPoint = Vector2.new(0, 0.5)
+		Flame.Position = UDim2.new(0.5, xOffset, 0.5, 0)
+		Flame.Size = UDim2.new(0, 0, 0, 20)
+		Flame.Rotation = zrot
+		Flame.BackgroundTransparency = 1
+		Flame.Image = "rbxassetid://5028857084"
+		Flame.ImageColor3 = Color3.fromRGB(255, 120, 20)
+		Flame.ImageTransparency = 1
+		Flame.ScaleType = Enum.ScaleType.Slice
+		Flame.SliceCenter = Rect.new(24, 24, 276, 276)
+		local grad = Instance.new("UIGradient")
+		grad.Color = ColorSequence.new{
+			ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 240, 180)),
+			ColorSequenceKeypoint.new(0.4, Color3.fromRGB(255, 140, 20)),
+			ColorSequenceKeypoint.new(1, Color3.fromRGB(180, 30, 10))
+		}
+		grad.Transparency = NumberSequence.new{
+			NumberSequenceKeypoint.new(0, 0.1),
+			NumberSequenceKeypoint.new(1, 1)
+		}
+		grad.Parent = Flame
+		return Flame
+	end
+
+	local FlameL1 = makeFlame(0, 180)
+	local FlameL2 = makeFlame(0, 185)
+	local FlameR1 = makeFlame(0, 0)
+	local FlameR2 = makeFlame(0, -5)
+
+	local TitleLabel = Instance.new("TextLabel")
+	TitleLabel.Parent = Center
+	TitleLabel.AnchorPoint = Vector2.new(0.5, 0.5)
+	TitleLabel.Position = UDim2.new(0.5, 0, 0, 145)
+	TitleLabel.Size = UDim2.new(1, 0, 0, 25)
+	TitleLabel.BackgroundTransparency = 1
+	TitleLabel.Font = Enum.Font.GothamBlack
+	TitleLabel.Text = Title
+	TitleLabel.TextSize = 22
+	TitleLabel.TextTransparency = 1
+	TitleLabel.TextColor3 = Color3.fromRGB(255, 160, 40)
+	TitleLabel.TextStrokeColor3 = Color3.fromRGB(0,0,0)
+	TitleLabel.TextStrokeTransparency = 0.5
+
+	local SubLabel = Instance.new("TextLabel")
+	SubLabel.Parent = Center
+	SubLabel.AnchorPoint = Vector2.new(0.5, 0.5)
+	SubLabel.Position = UDim2.new(0.5, 0, 0, 172)
+	SubLabel.Size = UDim2.new(1, 0, 0, 18)
+	SubLabel.BackgroundTransparency = 1
+	SubLabel.Font = Enum.Font.GothamMedium
+	SubLabel.Text = SubTitle
+	SubLabel.TextSize = 13
+	SubLabel.TextTransparency = 1
+	SubLabel.TextColor3 = Color3.fromRGB(220, 200, 180)
+
+	local openEye = TweenInfo.new(0.5, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+	local slow = TweenInfo.new(0.4, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+	local flameOut = TweenInfo.new(0.35, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+	local fadeOut = TweenInfo.new(0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+
+	TweenService:Create(EyeL, slow, {ImageTransparency = 0}):Play()
+	TweenService:Create(EyeR, slow, {ImageTransparency = 0}):Play()
+	TweenService:Create(GlowL, slow, {ImageTransparency = 0.55}):Play()
+	TweenService:Create(GlowR, slow, {ImageTransparency = 0.55}):Play()
+	TweenService:Create(PupilL, openEye, {Size = UDim2.new(0, 4, 0, 24)}):Play()
+	TweenService:Create(PupilR, openEye, {Size = UDim2.new(0, 4, 0, 24)}):Play()
+
+	task.delay(0.9, function()
+		TweenService:Create(PupilL, TweenInfo.new(0.2, Enum.EasingStyle.Quad), {Size = UDim2.new(0, 4, 0, 12)}):Play()
+		TweenService:Create(PupilR, TweenInfo.new(0.2, Enum.EasingStyle.Quad), {Size = UDim2.new(0, 4, 0, 12)}):Play()
+	end)
+
+	task.delay(1.1, function()
+		TweenService:Create(FlameL1, flameOut, {Size = UDim2.new(0, 140, 0, 26), ImageTransparency = 0}):Play()
+		TweenService:Create(FlameL2, flameOut, {Size = UDim2.new(0, 95, 0, 16), ImageTransparency = 0.1}):Play()
+		TweenService:Create(FlameR1, flameOut, {Size = UDim2.new(0, 140, 0, 26), ImageTransparency = 0}):Play()
+		TweenService:Create(FlameR2, flameOut, {Size = UDim2.new(0, 95, 0, 16), ImageTransparency = 0.1}):Play()
+		TweenService:Create(EyeL, TweenInfo.new(0.3), {ImageColor3 = Color3.fromRGB(255, 200, 80)}):Play()
+		TweenService:Create(EyeR, TweenInfo.new(0.3), {ImageColor3 = Color3.fromRGB(255, 200, 80)}):Play()
+		TweenService:Create(GlowL, TweenInfo.new(0.3), {ImageTransparency = 0.2}):Play()
+		TweenService:Create(GlowR, TweenInfo.new(0.3), {ImageTransparency = 0.2}):Play()
+	end)
+
+	task.delay(1.4, function()
+		TweenService:Create(TitleLabel, slow, {TextTransparency = 0}):Play()
+		TweenService:Create(SubLabel, slow, {TextTransparency = 0}):Play()
+	end)
+
+	task.delay(2.2, function()
+		TweenService:Create(FlameL1, TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {Size = UDim2.new(0,0,0,20), ImageTransparency = 1}):Play()
+		TweenService:Create(FlameL2, TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {Size = UDim2.new(0,0,0,20), ImageTransparency = 1}):Play()
+		TweenService:Create(FlameR1, TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {Size = UDim2.new(0,0,0,20), ImageTransparency = 1}):Play()
+		TweenService:Create(FlameR2, TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {Size = UDim2.new(0,0,0,20), ImageTransparency = 1}):Play()
+		TweenService:Create(PupilL, TweenInfo.new(0.3), {Size = UDim2.new(0,4,0,0)}):Play()
+		TweenService:Create(PupilR, TweenInfo.new(0.3), {Size = UDim2.new(0,4,0,0)}):Play()
+	end)
+
+	task.delay(2.6, function()
+		local out = TweenService:Create(Backdrop, fadeOut, {BackgroundTransparency = 1})
+		for _, inst in ipairs(Center:GetDescendants()) do
+			if inst:IsA("ImageLabel") then
+				TweenService:Create(inst, fadeOut, {ImageTransparency = 1}):Play()
+			elseif inst:IsA("TextLabel") then
+				TweenService:Create(inst, fadeOut, {TextTransparency = 1}):Play()
+			end
+		end
+		out:Play()
+		out.Completed:Connect(function()
+			IntroGui:Destroy()
+			if OnDone then task.spawn(OnDone) end
+		end)
+	end)
+end
+
+-- ================= CHRISTMAS SNOW OVERLAY =================
+getgenv().SnowRunning = false
+
+Library.ShowSnow = function(Setting)
+	Setting = Setting or {}
+	local Amount = Setting.Amount or 40
+	local Duration = Setting.Duration
+	local ZIdx = Setting.ZIndex or 50
+
+	if getgenv().SnowRunning then return end
+	getgenv().SnowRunning = true
+
+	local SnowGui = Instance.new("ScreenGui")
+	SnowGui.Name = "Nousigi Hub Snow"
+	SnowGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+	SnowGui.DisplayOrder = ZIdx
+	SnowGui.IgnoreGuiInset = true
+	SnowGui.Parent = game:GetService("CoreGui")
+
+	local SnowField = Instance.new("Frame")
+	SnowField.Name = "SnowField"
+	SnowField.Parent = SnowGui
+	SnowField.Size = UDim2.new(1, 0, 1, 0)
+	SnowField.BackgroundTransparency = 1
+
+	local screenW = SnowField.AbsoluteSize.X
+	local screenH = SnowField.AbsoluteSize.Y
+
+	local flakes = {}
+
+	local function spawnFlake(startAtTop)
+		local size = math.random(3, 8)
+		local flake = Instance.new("Frame")
+		flake.Name = "Flake"
+		flake.AnchorPoint = Vector2.new(0.5, 0.5)
+		flake.Size = UDim2.new(0, size, 0, size)
+		flake.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+		flake.BackgroundTransparency = 1 - math.random(50, 90) / 100
+		flake.BorderSizePixel = 0
+		flake.ZIndex = 1
+
+		local corner = Instance.new("UICorner")
+		corner.CornerRadius = UDim.new(1, 0)
+		corner.Parent = flake
+
+		local startX = math.random(0, math.max(screenW, 1))
+		local startY = startAtTop and -math.random(10, 300) or math.random(0, math.max(screenH, 1))
+		flake.Position = UDim2.new(0, startX, 0, startY)
+		flake.Parent = SnowField
+
+		local fallSpeed = math.random(25, 70) / 10
+		local driftAmp = math.random(15, 45)
+		local driftSpeed = math.random(8, 20) / 10
+		local rotSpeed = math.random(-40, 40)
+		local phase = math.random() * math.pi * 2
+		local baseX = startX
+
+		flakes[flake] = {
+			y = startY,
+			fallSpeed = fallSpeed,
+			driftAmp = driftAmp,
+			driftSpeed = driftSpeed,
+			rotSpeed = rotSpeed,
+			phase = phase,
+			baseX = baseX,
+			rotation = 0,
+		}
+		return flake
+	end
+
+	for i = 1, Amount do
+		spawnFlake(false)
+	end
+
+	local conn
+	conn = RunService.RenderStepped:Connect(function(dt)
+		screenW = SnowField.AbsoluteSize.X
+		screenH = SnowField.AbsoluteSize.Y
+
+		for flake, data in pairs(flakes) do
+			if flake and flake.Parent then
+				data.y = data.y + data.fallSpeed * dt * 60
+				data.phase = data.phase + data.driftSpeed * dt
+				data.rotation = data.rotation + data.rotSpeed * dt
+
+				local x = data.baseX + math.sin(data.phase) * data.driftAmp
+
+				if data.y > screenH + 20 then
+					data.y = -math.random(10, 60)
+					data.baseX = math.random(0, math.max(screenW, 1))
+				end
+
+				flake.Position = UDim2.new(0, x, 0, data.y)
+				flake.Rotation = data.rotation
+			end
+		end
+	end)
+
+	getgenv().SnowConn = conn
+	getgenv().SnowGuiRef = SnowGui
+
+	if Duration then
+		task.delay(Duration, function()
+			Library.StopSnow()
+		end)
+	end
+end
+
+Library.StopSnow = function(fadeTime)
+	if not getgenv().SnowRunning then return end
+	getgenv().SnowRunning = false
+
+	if getgenv().SnowConn then
+		getgenv().SnowConn:Disconnect()
+		getgenv().SnowConn = nil
+	end
+
+	local gui = getgenv().SnowGuiRef
+	if gui then
+		if fadeTime and fadeTime > 0 then
+			for _, flake in ipairs(gui.SnowField:GetChildren()) do
+				if flake:IsA("Frame") then
+					TweenService:Create(flake, TweenInfo.new(fadeTime), {BackgroundTransparency = 1}):Play()
+				end
+			end
+			task.delay(fadeTime, function()
+				gui:Destroy()
+			end)
+		else
+			gui:Destroy()
+		end
+		getgenv().SnowGuiRef = nil
+	end
+end
+
 return Library
